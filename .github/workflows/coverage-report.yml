@@ -26,8 +26,9 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          python -m pytest tests/ --cov=. --cov-report=html:coverage-html --cov-report=json:coverage.json \
-            --cov-omit=".venv/*,data/*,docs/*,tests/*,fuzzing_agent/docker/*"
+          # Omit patterns live in .coveragerc (pytest-cov has no --cov-omit option)
+          python -m pytest tests/ --cov=. --cov-config=.coveragerc \
+            --cov-report=html:coverage-html --cov-report=json:coverage.json
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v4

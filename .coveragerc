@@ -1,0 +1,7 @@
+[run]
+omit =
+    .venv/*
+    data/*
+    docs/*
+    tests/*
+    fuzzing_agent/docker/*
